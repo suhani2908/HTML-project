@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Order - SHOPEASE</title>
+
+```
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: linear-gradient(to right, #e3f2fd, #f8f9fa);
+    }
+
+    .header {
+        background-color: rgba(0,0,0,0.8);
+        color: white;
+        text-align: center;
+        padding: 18px;
+        font-size: 24px;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 30px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+    }
+
+    table {
+        width: 100%;
+    }
+
+    td {
+        padding: 10px;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 6px;
+    }
+
+    .summary {
+        background: #f1f1f1;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    .btn {
+        background-color: #1976d2;
+        color: white;
+        padding: 10px;
+        border: none;
+        cursor: pointer;
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="header">Order - SHOPEASE</div>
+
+<div class="container">
+
+<form action="SHOPEE.html" method="get">
+
+<table>
+
+<tr>
+    <td>Name:</td>
+    <td><input type="text" placeholder="Enter your name" required></td>
+</tr>
+
+<tr>
+    <td>Email:</td>
+    <td><input type="email" placeholder="example@gmail.com" required></td>
+</tr>
+
+<tr>
+    <td>Phone:</td>
+    <td><input type="tel" placeholder="10-digit number" required></td>
+</tr>
+
+<tr>
+    <td>Address:</td>
+    <td><textarea rows="3" placeholder="Enter address" required></textarea></td>
+</tr>
+
+<tr>
+    <td>Product:</td>
+    <td>
+        <select id="product" onchange="calc()" required>
+            <option value="">Select Product</option>
+            <option value="799">T-Shirt (₹799)</option>
+            <option value="15999">Mobile (₹15,999)</option>
+            <option value="2999">Watch (₹2,999)</option>
+            <option value="2499">Shoes (₹2,499)</option>
+        </select>
+    </td>
+</tr>
+
+<tr>
+    <td>Quantity:</td>
+    <td><input type="number" id="qty" value="1" min="1" onchange="calc()"></td>
+</tr>
+
+<tr>
+    <td>Payment:</td>
+    <td>
+        <input type="radio" name="pay" required> Cash on Delivery
+        <input type="radio" name="pay"> UPI
+        <input type="radio" name="pay"> Card
+    </td>
+</tr>
+
+<tr>
+    <td colspan="2">
+        <div class="summary">
+            Product Total: ₹<span id="pt">0</span><br>
+            GST (18%): ₹<span id="gst">0</span><br>
+            Delivery: ₹50<br>
+            <b>Total: ₹<span id="total">0</span></b>
+        </div>
+    </td>
+</tr>
+
+<tr>
+    <td colspan="2" align="center">
+       <button class="btn" type="submit" name="order" value="success">Confirm Order</button>
+    </td>
+</tr>
+
+</table>
+
+</form>
+
+</div>
+
+<script>
+function calc() {
+    var p = document.getElementById("product").value;
+    var q = document.getElementById("qty").value;
+
+    if (p === "") return;
+
+    var t = p * q;
+    var g = t * 0.18;
+    var f = t + g + 50;
+
+    document.getElementById("pt").innerText = t;
+    document.getElementById("gst").innerText = Math.round(g);
+    document.getElementById("total").innerText = Math.round(f);
+}
+</script>
+
+</body>
+</html>

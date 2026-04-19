@@ -1,0 +1,45 @@
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: linear-gradient(to right, #e3f2fd, #f8f9fa);
+}
+
+.header {
+background-color: rgba(0,0,0,0.8);
+color: white;
+text-align: center;
+padding: 15px;
+font-size: 24px;
+}
+
+.container {
+max-width: 600px;
+margin: 30px auto;
+background: white;
+padding: 20px;
+border-radius: 8px;
+}
+
+h2 {
+text-align: center;
+}
+
+label {
+display: block;
+margin-top: 10px;
+}
+
+input, textarea {
+width: 100%;
+padding: 6px;
+margin-top: 5px;
+}
+
+.btn {
+margin-top: 15px;
+width: 100%;
+padding: 10px;
+background-color: #1976d2;
+color: white;
+border: none;
+}
